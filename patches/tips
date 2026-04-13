@@ -1,0 +1,8 @@
+about systray and barpadding
+in dwm.c:
+	old:
+	XMoveResizeWindow(dpy, systray->win, x, m->by , w, bh);
+	wc.x = x ; wc.y = m->by ; wc.width = w; wc.height = bh;
+	new:
+	XMoveResizeWindow(dpy, systray->win, x - sp, m->by + vp, w, bh);
+	wc.x = x - sp; wc.y = m->by + vp; wc.width = w; wc.height = bh;
